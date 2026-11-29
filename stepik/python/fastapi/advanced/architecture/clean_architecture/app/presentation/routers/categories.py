@@ -1,0 +1,49 @@
+from fastapi import APIRouter, Depends, HTTPException, status
+from typing import List
+
+# Импортируем DTO-схемы из слоя Application
+from app.application.schemas.category import CategoryCreate, CategoryRead
+# Импортируем сервис из слоя Application
+from app.application.services.category_service import CategoryService
+# Импортируем зависимость для получения сервиса (из Presentation Layer)
+from app.presentation.dependencies import get_category_service
+
+router = APIRouter(prefix="/categories", tags=["Categories"])
+
+@router.post("/", response_model=CategoryRead, status_code=status.HTTP_201_CREATED)
+async def create_category_route(
+    category_data: CategoryCreate, # FastAPI валидирует Pydantic-схему
+    category_service: CategoryService = Depends(get_category_service) # Внедряем сервис
+):
+    """Создать новую категорию."""
+    try:
+        # Вызываем сервис, который работает с доменными моделями
+        new_category_domain = await category_service.create_category(category_data)
+        # Преобразуем доменную модель в DTO для ответа API
+        return CategoryRead.model_validate(new_category_domain)
+    except ValueError as e: # Обрабатываем бизнес-ошибки из сервиса
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(e))
+    except Exception as e: # Общая обработка других ошибок
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"An unexpected error occurred: {e}")
+
+@router.get("/{category_id}", response_model=CategoryRead)
+async def get_category_by_id_route(
+    category_id: int,
+    category_service: CategoryService = Depends(get_category_service)
+):
+    """Получить категорию по ID."""
+    category_domain = await category_service.get_category_by_id(category_id)
+    if not category_domain:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Category not found")
+    return CategoryRead.model_validate(category_domain)
+
+@router.get("/", response_model=List[CategoryRead])
+async def get_all_categories_route(
+    skip: int = 0,
+    limit: int = 100,
+    category_service: CategoryService = Depends(get_category_service)
+):
+    """Получить список всех категорий."""
+    categories_domain = await category_service.get_all_categories(skip=skip, limit=limit)
+    # Pydantic автоматически сериализует список объектов
+    return [CategoryRead.model_validate(cat) for cat in categories_domain]
