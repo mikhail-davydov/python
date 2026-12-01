@@ -1,8 +1,8 @@
 import datetime
 from dataclasses import dataclass
+
 from pydantic import BaseModel, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from typing import Optional
 
 from core.types import Number
 
@@ -69,12 +69,12 @@ class InvoiceNoteInfo:
     """
 
     num: int
-    name: Optional[str] = None
-    phone: Optional[str] = None
-    date_to: datetime.date = None
+    name: str | None = None
+    phone: str | None = None
+    date_to: datetime.date | None = None
     shelves: Number = 0
-    rate: Optional[str] = None
-    error: Optional[str] = None
+    rate: str | None = None
+    error: str | None = None
 
 
 @dataclass
