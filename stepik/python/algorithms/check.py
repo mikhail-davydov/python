@@ -5,8 +5,8 @@ from zipfile import ZipFile
 
 import pytest
 
-filename = 'tests_5274967.zip'  # имя файла с тестами
-module = 'functions.function_graph.draw_graph'  # имя файла python, в котором вы решаете задачи
+filename = 'tests_5300377__1_.zip'  # имя файла с тестами
+module = 'functions.linear_function.equation_of_line'  # имя файла python, в котором вы решаете задачи
 test_fixtures = []
 
 with ZipFile(filename, 'r') as zf:
