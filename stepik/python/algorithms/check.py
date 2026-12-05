@@ -5,8 +5,8 @@ from zipfile import ZipFile
 
 import pytest
 
-filename = 'tests_4106068__1_.zip'  # имя файла с тестами
-module = 'functions.quadratic_function.quadratic_intersections'  # имя файла python, в котором вы решаете задачи
+filename = 'tests_5337575.zip'  # имя файла с тестами
+module = 'functions.polynomials.polynomial'  # имя файла python, в котором вы решаете задачи
 test_fixtures = []
 
 with ZipFile(filename, 'r') as zf:
