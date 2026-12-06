@@ -5,8 +5,8 @@ from zipfile import ZipFile
 
 import pytest
 
-filename = 'tests_5337575.zip'  # имя файла с тестами
-module = 'functions.polynomials.polynomial'  # имя файла python, в котором вы решаете задачи
+filename = 'tests_5441292.zip'  # имя файла с тестами
+module = 'functions.logarithms.count_powers'  # имя файла python, в котором вы решаете задачи
 test_fixtures = []
 
 with ZipFile(filename, 'r') as zf:
