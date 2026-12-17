@@ -5,8 +5,8 @@ from zipfile import ZipFile
 
 import pytest
 
-filename = 'tests_5814504.zip'  # имя файла с тестами
-module = 'algorithms_concepts.tasks.water_requirement'  # имя файла python, в котором вы решаете задачи
+filename = 'tests_5837694.zip'  # имя файла с тестами
+module = 'search.linear_1.elements_in_the_range'  # имя файла python, в котором вы решаете задачи
 test_fixtures = []
 
 with ZipFile(filename, 'r') as zf:
