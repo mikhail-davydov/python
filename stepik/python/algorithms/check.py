@@ -5,8 +5,8 @@ from zipfile import ZipFile
 
 import pytest
 
-filename = 'tests_6012281.zip'  # имя файла с тестами
-module = 'search.linear_2.find_majority_element'  # имя файла python, в котором вы решаете задачи
+filename = 'tests_5876244.zip'  # имя файла с тестами
+module = 'search.min_max_1.max_sum'  # имя файла python, в котором вы решаете задачи
 test_fixtures = []
 
 with ZipFile(filename, 'r') as zf:
