@@ -5,8 +5,8 @@ from zipfile import ZipFile
 
 import pytest
 
-filename = 'tests_5929415.zip'  # имя файла с тестами
-module = 'search.exponential.count_victories'  # имя файла python, в котором вы решаете задачи
+filename = 'tests_5953574.zip'  # имя файла с тестами
+module = 'search.real_valued.solve_equation_2'  # имя файла python, в котором вы решаете задачи
 test_fixtures = []
 
 with ZipFile(filename, 'r') as zf:
